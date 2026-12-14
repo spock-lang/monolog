@@ -94,8 +94,9 @@ class BufferHandler extends AbstractHandler implements ProcessableHandlerInterfa
             return;
         }
 
-        $this->handler->handleBatch($this->buffer);
+        $records = $this->buffer;
         $this->clear();
+        $this->handler->handleBatch($records);
     }
 
     public function __destruct()
